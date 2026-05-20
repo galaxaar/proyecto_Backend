@@ -1,0 +1,105 @@
+<%- include('partials/page-start.html') %>
+
+    <div class="container mt-5">
+        <h1 class="mb-4 text-center">Tus productos</h1>
+
+        
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Buscar productos</h5>
+                <form action="/products" method="GET" class="row g-3">
+                    
+                    
+                    <div class="col-md-3">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" name="name" class="form-control" placeholder="Empieza por..." value="<%= query.name || '' %>">
+                    </div>
+
+                    
+                    <div class="col-md-3">
+                        <label class="form-label">Categoría</label>
+                        <select name="tag" class="form-select">
+                            <option value="">Todos los tags</option>
+                            <option value="work" <%= query.tag === 'work' ? 'selected' : '' %>>Work</option>
+                            <option value="lifestyle" <%= query.tag === 'lifestyle' ? 'selected' : '' %>>Lifestyle</option>
+                            <option value="motor" <%= query.tag === 'motor' ? 'selected' : '' %>>Motor</option>
+                            <option value="mobile" <%= query.tag === 'mobile' ? 'selected' : '' %>>Mobile</option>
+                        </select>
+                    </div>
+
+                    
+                    <div class="col-md-3">
+                        <label class="form-label">Precio (rango min-max)</label>
+                        <input type="text" name="price" class="form-control" placeholder="Ej: 10-50 o 50-" value="<%= query.price || '' %>">
+                    </div>
+
+            
+                    <div class="col-md-3">
+                        <label class="form-label">Ordenar por</label>
+                        <select name="sort" class="form-select">
+                            <option value="name" <%= query.sort === 'name' ? 'selected' : '' %>>Nombre (A-Z)</option>
+                            <option value="price" <%= query.sort === 'price' ? 'selected' : '' %>>Precio: Bajo a Alto</option>
+                            <option value="-price" <%= query.sort === '-price' ? 'selected' : '' %>>Precio: Alto a Bajo</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 text-end">
+                        <a href="/" class="btn btn-outline-secondary">Limpiar</a>
+                        <button type="submit" class="btn btn-primary">Aplicar Filtros</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="row">
+            <% if (products.length > 0) { %>
+                <% products.forEach(product => { %>
+                    <div class="col-md-4 mb-4">
+                        <a href="/products/<%= product._id %>" class="text-decoration-none">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary"><%= product.name %></h5>
+                                    <p class="card-text">
+                                        <strong>Precio:</strong> <span class="badge bg-success fs-6"><%= product.price %> €</span>
+                                    </p>
+                                    <p class="card-text">
+                                        <strong>Tags:</strong>
+                                        <% product.tags.forEach(tag => { %>
+                                            <span class="badge rounded-pill bg-info text-dark"><%= tag %></span>
+                                        <% }) %>
+                                    </p>
+                                </div>
+                                <div class="card-footer text-muted small">
+                                    Dueño ID: <%= product.owner %>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div class="col-12">
+                    <div class="alert alert-warning text-center">
+                        No se encontraron productos con esos criterios.
+                    </div>
+                </div>
+            <% } %>
+        </div>
+
+        
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+                <% 
+                   const currentSkip = Number(query.skip) || 0; 
+                   const limit = Number(query.limit) || 10; 
+                %>
+                <li class="page-item <%= currentSkip === 0 ? 'disabled' : '' %>">
+                    <a class="page-link" href="/products?skip=<%= Math.max(0, currentSkip - limit) %>&limit=<%= limit %>">Anterior</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="/products?skip=<%= currentSkip + limit %>&limit=<%= limit %>">Siguiente</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+<%- include('partials/page-end.html') %>

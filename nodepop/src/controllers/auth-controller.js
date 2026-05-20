@@ -1,9 +1,9 @@
-import { User } from '../models/userModel.js';
+import { User } from '../models/user-model.js';
 
 export async function loginController(req, res, next) {
     res.render('login.html', {
         title: 'Inicia Sesión',
-        rejectedMessage: '',
+        errorMessage: '',
         values: {}
     });
 }
@@ -15,10 +15,10 @@ export async function loginActionController(req, res, next) {
             !req.body.email || req.body.email === '' || !req.body.password || req.body.password === ''
         ) {
             //Si no hay email o está vacio, lo mismo para password entonces..
-            const rejectedMessage = 'El usuario y contraseña son obligatorios';
+            const errorMessage = 'El usuario y contraseña son obligatorios';
             res.render('login.html',{
                 title: 'Inicia Sesión',
-                rejectedMessage: rejectedMessage,
+                errorMessage: errorMessage,
                 values: {
                     email: req.body.email
                 }
@@ -34,10 +34,10 @@ export async function loginActionController(req, res, next) {
         if ( //si el usuario no existe o si la comparación de hash no es correcta
             !user || !(await user.comparePassword(req.body.password))
         ) {
-            const rejectedMessage = 'Credenciales invalidas';
+            const errorMessage = 'Credenciales invalidas';
             res.render('login.html', {
                 title: 'Inicia Sesión',
-                rejectedMessage: rejectedMessage,
+                errorMessage: errorMessage,
                 values: {
                     email: req.body.email,
                 }
@@ -46,7 +46,7 @@ export async function loginActionController(req, res, next) {
         }
 
         // Vinculando user.id con req.session
-        req.session.userId = user.userId
+        req.session.userId = user._id.toString(); //probando, me da un objeto asi que lo convierto a string
 
         // Una vez loggeado enviamos a la url pedida o al home
         res.redirect(redirectUrl || '/');

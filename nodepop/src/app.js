@@ -4,9 +4,10 @@ import ejs from 'ejs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { pagesRouter } from './routes/pagesRouter.js';
-import { authRouter } from './routes/authRouter.js';
-import { sessionInViews, sessionMiddleware, guard } from './middlewares/authMiddleware.js';
+import { pagesRouter } from './routes/pages-router.js';
+import { authRouter } from './routes/auth-router.js';
+import { sessionInViews, sessionMiddleware, guard } from './middlewares/auth-middleware.js';
+import { productsRouter } from './routes/product-routes.js';
 
 const app = express();
 const appDir = dirname(fileURLToPath(import.meta.url)); //directorio de mi propia app
@@ -31,27 +32,30 @@ app.use(sessionInViews);
 // Routes
 app.use ('/', pagesRouter);
 app.use('/', authRouter);
+app.use('/products', guard, productsRouter);
 
 
 
-// Evaluamos si el contenido es HTML
+//handler 404pro
 app.use((req, res, next) => {
-    const renderHtml = res.locals.html;
-    if(!renderHtml) {
-        next();
-        return;
-    }
-    const title = res.locals.title || 'Nodepop';
-    
-})
+    res.status(404).render('error.html', {
+        title: 'Página no encontrada',
+        error: {
+            status: 404,
+            message: 'La página que buscas no existe'
+        }
+    });
+});
 
-
-
-
-
-
-
-
-
+//errores generales
+app.use((err, req, res, next) => {
+    res.status(err.status || 500).render('error.html', {
+        title: 'Error',
+        error: {
+            status: err.status || 500,
+            message: err.message
+        }
+    });
+});
 
 export default app;

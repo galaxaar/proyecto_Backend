@@ -1,0 +1,11 @@
+<%- include('partials/page-start.html') %>
+
+<div class="container mt-5">
+    <div class="alert alert-danger">
+        <h2>Error <%= error.status %></h2>
+        <p><%= error.message %></p>
+    </div>
+    <a href="/" class="btn btn-primary">Volver al inicio</a>
+</div>
+
+<%- include('partials/page-end.html') %>

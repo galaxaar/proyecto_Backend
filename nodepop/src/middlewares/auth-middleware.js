@@ -8,7 +8,7 @@ const INACTIVITY_LIMIT = 1000 * 60 * 60 * 24 * 3;
 
 export function guard (req, res, next) {
     //r Redirección a la url que el usuario queria ir
-    const redirectUrl = '/login?redirect='+encodeURIComponent(req.originalUrl);
+    const redirectUrl = '/login?redirect=' + encodeURIComponent(req.originalUrl);
 
     if(!req.session.userId) {
         // si hay usuario redirigimos a la solicitada

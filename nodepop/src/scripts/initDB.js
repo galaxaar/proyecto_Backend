@@ -1,7 +1,7 @@
 import readLine from 'node:readline';
 import { connectToDB } from '../lib/connectMongoose.js';
-import { Product } from '../models/productModel.js';
-import { User } from '../models/userModel.js';
+import { Product } from '../models/product-model.js';
+import { User } from '../models/user-model.js';
 
 
 //Conexion con Mongo DB

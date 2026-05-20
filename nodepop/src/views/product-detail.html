@@ -1,0 +1,61 @@
+<%- include('partials/page-start.html') %>
+
+<h1><%= title %></h1>
+
+<% if (values._id) { %>
+    <span>Id del producto: <%= values._id %></span>
+<% } %>
+
+<section class="card">
+    <div class="card-body"> 
+
+        <% if (errorMessage) { %>
+            <span class="text-danger"><%= errorMessage %></span>
+        <% } %>
+
+        <form method="POST" action="/products<%= values._id ? '/edit/' +  values._id :'' %>">
+
+            <div class="mb-3">
+                <label for="name" class="form-label">Nombre</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Nombre del producto" value="<%= values.name ?? '' %>">
+            </div>
+
+            <div class="mb-3">
+                <label for="price" class="form-label">Precio</label>
+                <input type="number" id="price" name="price" class="form-control" placeholder="0" value="<%= values.price ?? ''%>" min="1">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Tags</label>
+                <div>
+                    <% ['work', 'lifestyle', 'motor', 'mobile'].forEach(tag => { %>
+                        <div class="form-check form-chech-inline">
+                            <input type="checkbox" name="tags" value="<%= tag %>" id="tag-<%= tag %>" class="form-check-input" <%= values.tags && values.tags.includes(tag) ? 'checked' : '' %>>
+                            <label for="tag-<%= tag %>" class="form-check-label"><%= tag %></label>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Guardar producto</button>
+        </form>
+
+        <% if (values._id) { %>
+            <button id="deleteBtn" class="btn btn-danger mt-3">Eliminar producto</button>
+            <script>
+                const btnElement = document.querySelector('#deleteBtn');
+                const productId = "<%= values._id %>";
+
+                btnElement.addEventListener('click', () => {
+                    fetch('/products/delete/' + productId, {method: 'DELETE'})
+                        .then(response => response.json())
+                        .then(data => {
+                            window.location.href = '/products';
+                        });
+                });
+            </script>
+        <% } %>
+    </div>
+</section>
+
+<%- include('partials/page-end.html') %>
