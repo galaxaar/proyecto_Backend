@@ -74,3 +74,22 @@ La aplicación estará disponible en `http://127.0.0.1:3000`
 ### Autenticación
 - Inicio y cierre de sesión
 - Cada usuario solo puede ver, editar y eliminar sus propios productos
+## Despliegue
+
+- **Ejercicio 1 (Nodepop):** http://galaxar-nodepop.duckdns.org
+- **Archivo estático servido por Nginx:** http://galaxar-nodepop.duckdns.org/iconNodepop.webp
+  (incluye la cabecera `X-Owner: galaxaar`)
+- **Ejercicio 2 (React, acceso por IP):** http://44.217.28.169
+
+### Arquitectura
+- AWS EC2 (Ubuntu) con Elastic IP.
+- Ejercicio 1: Node 22 (NVM) con usuario sin privilegios, Supervisor (arranque y
+  reinicio automáticos) y Nginx como proxy inverso; los estáticos los sirve Nginx.
+- Ejercicio 2: Nginx sirve el build de React (con `try_files`) y hace proxy de
+  `/api`, `/auth` y `/upload` al backend sparrest, que corre en Docker.
+
+### Usuario de prueba (Nodepop)
+- example@email.com / 5678
+
+### Configuración
+Ver la carpeta `deploy/`.

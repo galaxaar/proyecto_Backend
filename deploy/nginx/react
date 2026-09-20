@@ -1,0 +1,28 @@
+server {
+    listen 80 default_server;
+    server_name _;
+
+    root /var/www/react;
+    index index.html;
+
+    client_max_body_size 10m;
+
+    # API de sparrest
+    location ~ ^/(api|auth|upload)(/|$) {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    # imagenes subidas (las sirve sparrest desde su carpeta public)
+    location ~ ^/file- {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+    }
+
+    # React: si no existe el archivo, devolver index.html (React Router)
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
