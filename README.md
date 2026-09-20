@@ -88,8 +88,9 @@ La aplicación estará disponible en `http://127.0.0.1:3000`
 - Ejercicio 2: Nginx sirve el build de React (con `try_files`) y hace proxy de
   `/api`, `/auth` y `/upload` al backend sparrest, que corre en Docker.
 
-### Usuario de prueba (Nodepop)
-- example@email.com / 5678
+### Usuarios de prueba
+- Nodepop (Ejercicio 1): example@email.com / 5678
+- React (Ejercicio 2): prueba / prueba1234
 
 ### Configuración
 Ver la carpeta `deploy/`.
